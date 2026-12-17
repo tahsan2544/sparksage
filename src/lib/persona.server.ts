@@ -7,6 +7,7 @@
  * tutor, summaries, quizzes, flashcards and Document Studio all sound the same.
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { AI_LANGUAGES, type AiLanguage } from "@/lib/preferences.shared";
 
 export interface AiPersona {
   tone: string;
@@ -48,7 +49,9 @@ export async function personaPrompt(supabase: SupabaseClient, userId: string): P
 }
 
 export function formatPersona(p: AiPersona): string {
-  const language = p.language.trim().slice(0, 40) || "English";
+  const language = (AI_LANGUAGES as readonly string[]).includes(p.language.trim())
+    ? (p.language.trim() as AiLanguage)
+    : "English";
   const instructions = p.instructions.trim().slice(0, 1000);
   const lines = [
     "\n\n--- Student personalization (style guidance) ---",

@@ -5,6 +5,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { AI_LANGUAGES, type AiLanguage } from "@/lib/preferences.shared";
 
 export const TONES = ["friendly", "formal", "concise", "encouraging"] as const;
 export const STYLES = ["simple", "balanced", "detailed"] as const;
@@ -12,7 +13,7 @@ export const STYLES = ["simple", "balanced", "detailed"] as const;
 export interface UserPreferences {
   aiTone: (typeof TONES)[number];
   aiStyle: (typeof STYLES)[number];
-  aiLanguage: string;
+  aiLanguage: AiLanguage;
   aiInstructions: string;
   focusMinutes: number;
   shortBreakMinutes: number;
@@ -36,7 +37,7 @@ export const DEFAULT_PREFERENCES: UserPreferences = {
 const schema = z.object({
   aiTone: z.enum(TONES),
   aiStyle: z.enum(STYLES),
-  aiLanguage: z.string().trim().min(1).max(40),
+  aiLanguage: z.enum(AI_LANGUAGES),
   aiInstructions: z.string().trim().max(1000),
   focusMinutes: z.number().int().min(1).max(180),
   shortBreakMinutes: z.number().int().min(1).max(60),
@@ -58,7 +59,9 @@ export const getPreferences = createServerFn({ method: "GET" })
     return {
       aiTone: (data.ai_tone as UserPreferences["aiTone"]) ?? "friendly",
       aiStyle: (data.ai_style as UserPreferences["aiStyle"]) ?? "balanced",
-      aiLanguage: data.ai_language ?? "English",
+      aiLanguage: (AI_LANGUAGES as readonly string[]).includes(data.ai_language ?? "")
+        ? (data.ai_language as AiLanguage)
+        : "English",
       aiInstructions: data.ai_instructions ?? "",
       focusMinutes: data.focus_minutes ?? 25,
       shortBreakMinutes: data.short_break_minutes ?? 5,

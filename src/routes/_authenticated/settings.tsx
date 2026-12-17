@@ -16,6 +16,7 @@ import {
   savePreferences,
   type UserPreferences,
 } from "@/lib/preferences.functions";
+import { AI_LANGUAGES } from "@/lib/preferences.shared";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -61,8 +62,6 @@ const STYLE_OPTIONS = [
   { value: "balanced", label: "Balanced (default)" },
   { value: "detailed", label: "Detailed & technical" },
 ];
-
-const LANGUAGES = ["English", "Spanish", "French", "German", "Portuguese", "Hindi", "Bengali", "Arabic", "Japanese"];
 
 function SettingsPage() {
   const qc = useQueryClient();
@@ -297,7 +296,7 @@ function PreferencesCard() {
                   <SelectValue placeholder="Choose a language" />
                 </SelectTrigger>
                 <SelectContent>
-                  {LANGUAGES.map((l) => (
+                  {AI_LANGUAGES.map((l) => (
                     <SelectItem key={l} value={l}>
                       {l}
                     </SelectItem>
