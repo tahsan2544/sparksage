@@ -12,6 +12,7 @@ import { AppSidebar } from "@/components/app-sidebar";
 import { GlobalSearch } from "@/components/global-search";
 import { FeedbackDialog } from "@/components/feedback-dialog";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { BrandLogo } from "@/components/brand-logo";
 
 import { getPublicSiteData } from "@/lib/settings.functions";
 import { useServerFn } from "@tanstack/react-start";
@@ -43,7 +44,6 @@ function AuthedLayout() {
 
   // Branding + announcement come from the Owner-managed settings table.
   const { data: site } = useQuery({ queryKey: ["site-data"], queryFn: () => siteFn() });
-  const appName = site?.settings.app_name || "SparkSage";
   const announcement = site?.settings.announcement?.trim();
 
   async function signOut() {
@@ -56,7 +56,7 @@ function AuthedLayout() {
   return (
     <SidebarProvider>
       <div className="min-h-screen flex w-full bg-background">
-        <AppSidebar isOwner={Boolean(isOwner)} appName={appName} />
+        <AppSidebar isOwner={Boolean(isOwner)} />
 
         <div className="flex-1 flex flex-col min-w-0">
           <header className="relative h-16 border-b border-border sticky top-0 z-40 bg-background/80 backdrop-blur">
@@ -64,7 +64,7 @@ function AuthedLayout() {
             <div className="h-full px-4 flex items-center justify-between gap-3">
               <div className="flex items-center gap-2 min-w-0">
                 <SidebarTrigger aria-label="Toggle sidebar" />
-                <span className="font-semibold truncate hidden sm:inline">{appName}</span>
+                <BrandLogo className="h-9 w-auto max-w-[160px] object-contain hidden sm:block" />
               </div>
               <div className="flex items-center gap-2">
                 <GlobalSearch />

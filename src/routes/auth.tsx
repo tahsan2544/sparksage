@@ -7,9 +7,9 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { toast } from "sonner";
-import { Sparkles } from "lucide-react";
 import { lovable } from "@/integrations/lovable/index";
 import { hasPendingUpload } from "@/lib/pending-upload";
+import { BrandLogo } from "@/components/brand-logo";
 
 export const Route = createFileRoute("/auth")({
   head: () => ({
@@ -100,8 +100,7 @@ function AuthPage() {
     <main className="min-h-screen flex items-center justify-center px-4 bg-gradient-to-br from-background to-muted">
       <div className="w-full max-w-md">
         <Link to="/" className="flex items-center gap-2 font-semibold justify-center mb-6">
-          <Sparkles className="h-6 w-6 text-primary" aria-hidden />
-          <span className="text-lg">SparkSage</span>
+          <BrandLogo className="h-12 w-auto max-w-[220px] object-contain" />
         </Link>
         <h1 className="sr-only">Sign in to SparkSage</h1>
         <Card>

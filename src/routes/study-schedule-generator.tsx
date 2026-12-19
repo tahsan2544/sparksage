@@ -10,6 +10,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
 import { CalendarClock, Printer, Sparkles } from "lucide-react";
+import { BrandLogo } from "@/components/brand-logo";
 
 const TITLE = "Free Study Schedule Generator — exam revision plan in seconds | SparkSage";
 const DESC =
@@ -75,7 +76,7 @@ function GeneratorPage() {
   return (
     <main className="mx-auto max-w-5xl px-4 py-10 space-y-8">
       <nav className="flex items-center justify-between">
-        <Link to="/" className="font-bold text-lg">SparkSage</Link>
+        <Link to="/" aria-label="SparkSage home"><BrandLogo className="h-10 w-auto max-w-[180px] object-contain" /></Link>
         <Button asChild size="sm"><Link to="/auth">Sign in</Link></Button>
       </nav>
       <header className="text-center space-y-3">

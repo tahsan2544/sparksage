@@ -17,6 +17,7 @@ import { getPublicSiteData, type SettingsMap } from "@/lib/settings.functions";
 import { savePendingUpload } from "@/lib/pending-upload";
 import { extractText, DOCUMENT_ACCEPT } from "@/lib/extract-text";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { BrandLogo } from "@/components/brand-logo";
 
 /** Move the card's glow to follow the pointer. */
 function spotlight(e: React.MouseEvent<HTMLElement>) {
@@ -211,10 +212,7 @@ function Landing() {
     <div className="min-h-screen bg-background text-foreground">
       <header className="mx-auto max-w-6xl px-4 h-16 flex items-center justify-between">
         <Link to="/" className="flex items-center gap-2 font-semibold">
-          <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[image:var(--gradient-primary)] text-primary-foreground shadow-[var(--shadow-elegant)]">
-            <BookOpen className="h-4 w-4" aria-hidden />
-          </span>
-          <span>{appName}</span>
+          <BrandLogo className="h-10 w-auto max-w-[170px] object-contain" />
         </Link>
         <nav aria-label="Landing" className="hidden md:flex items-center gap-6 text-sm text-muted-foreground">
           <a href="#features" className="hover:text-foreground">Features</a>

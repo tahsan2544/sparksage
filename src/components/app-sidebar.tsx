@@ -34,6 +34,7 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from "@/components/ui/sidebar";
+import { BrandLogo } from "@/components/brand-logo";
 
 export type NavTarget =
   | "/dashboard"
@@ -80,7 +81,7 @@ const ownerItems: { title: string; url: NavTarget; icon: typeof FileText }[] = [
   { title: "Site settings", url: "/site-settings", icon: SlidersHorizontal },
 ];
 
-export function AppSidebar({ isOwner, appName }: { isOwner: boolean; appName: string }) {
+export function AppSidebar({ isOwner }: { isOwner: boolean }) {
   const { state } = useSidebar();
   const collapsed = state === "collapsed";
   const pathname = useRouterState({ select: (r) => r.location.pathname });
@@ -90,10 +91,11 @@ export function AppSidebar({ isOwner, appName }: { isOwner: boolean; appName: st
     <Sidebar collapsible="icon">
       <SidebarHeader>
         <Link to="/dashboard" className="flex items-center gap-2 px-2 py-1.5 font-semibold">
-          <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-[image:var(--gradient-primary)] text-primary-foreground">
-            <Sparkles className="h-4 w-4" aria-hidden />
-          </span>
-          {!collapsed && <span className="truncate">{appName}</span>}
+          {collapsed ? (
+            <BrandLogo variant="mark" className="h-8 w-8 shrink-0" />
+          ) : (
+            <BrandLogo className="h-10 w-auto max-w-[190px] object-contain" />
+          )}
         </Link>
       </SidebarHeader>
 
