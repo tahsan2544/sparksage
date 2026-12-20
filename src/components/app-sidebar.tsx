@@ -11,7 +11,6 @@ import {
   Settings as SettingsIcon,
   ShieldCheck,
   SlidersHorizontal,
-  Sparkles,
   Gauge,
   Brain,
   GraduationCap,

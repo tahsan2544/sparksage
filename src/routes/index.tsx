@@ -32,7 +32,6 @@ const MARQUEE = [
 ];
 import {
   ArrowRight,
-  BookOpen,
   Brain,
   Camera,
   Check,

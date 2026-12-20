@@ -291,7 +291,10 @@ function PreferencesCard() {
             </div>
             <div className="grid gap-2">
               <Label htmlFor="ai-language">Language</Label>
-              <Select value={draft.aiLanguage} onValueChange={(v) => set("aiLanguage", v)}>
+              <Select
+                value={draft.aiLanguage}
+                onValueChange={(v) => set("aiLanguage", v as UserPreferences["aiLanguage"])}
+              >
                 <SelectTrigger id="ai-language">
                   <SelectValue placeholder="Choose a language" />
                 </SelectTrigger>
