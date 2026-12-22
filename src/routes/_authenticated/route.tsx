@@ -64,7 +64,7 @@ function AuthedLayout() {
             <div className="h-full px-4 flex items-center justify-between gap-3">
               <div className="flex items-center gap-2 min-w-0">
                 <SidebarTrigger aria-label="Toggle sidebar" />
-                <BrandLogo className="h-9 w-auto max-w-[160px] object-contain hidden sm:block" />
+                <BrandLogo variant="mark" className="h-8 w-8 shrink-0 sm:hidden" />
               </div>
               <div className="flex items-center gap-2">
                 <GlobalSearch />

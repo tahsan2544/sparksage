@@ -13,6 +13,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Typewriter } from "@/components/typewriter";
+import { BrandLogo } from "@/components/brand-logo";
 import { BookOpen, FileText, ImageIcon, Mic, MicOff, Paperclip, Send, Sparkles, Video, Volume2, X } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/chat")({
@@ -409,7 +410,7 @@ function ChatWithAI() {
             {turns.length === 0 && !busy && (
               <div className="text-center py-12">
                 <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[image:var(--gradient-primary)] text-primary-foreground">
-                  <Sparkles className="h-6 w-6" aria-hidden />
+                  <BrandLogo variant="mark" className="h-10 w-10" />
                 </span>
                 <h2 className="mt-4 font-semibold">Your AI tutor is ready</h2>
                 <p className="text-sm text-muted-foreground mt-1 max-w-md mx-auto">
