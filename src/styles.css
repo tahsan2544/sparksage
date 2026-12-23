@@ -251,7 +251,7 @@
 
 /* ---------- In-app effects ---------- */
 @keyframes rise-in {
-  from { opacity: 0; transform: translateY(16px) scale(0.98); }
+  from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: none; }
 }
 @keyframes shine-sweep {
@@ -259,12 +259,12 @@
   to { transform: translateX(220%) skewX(-20deg); }
 }
 /* Each block on a page rises in one after another. */
-.page-stagger > * > * { animation: rise-in 0.55s cubic-bezier(.2,.7,.2,1) both; }
-.page-stagger > * > *:nth-child(2) { animation-delay: .07s; }
-.page-stagger > * > *:nth-child(3) { animation-delay: .14s; }
-.page-stagger > * > *:nth-child(4) { animation-delay: .21s; }
-.page-stagger > * > *:nth-child(5) { animation-delay: .28s; }
-.page-stagger > * > *:nth-child(n+6) { animation-delay: .35s; }
+.page-stagger > * > * { animation: rise-in 0.22s cubic-bezier(.2,.7,.2,1) both; }
+.page-stagger > * > *:nth-child(2) { animation-delay: .04s; }
+.page-stagger > * > *:nth-child(3) { animation-delay: .08s; }
+.page-stagger > * > *:nth-child(4) { animation-delay: .12s; }
+.page-stagger > * > *:nth-child(5) { animation-delay: .16s; }
+.page-stagger > * > *:nth-child(n+6) { animation-delay: .16s; }
 /* Cards lift, glow and catch a sweep of light on hover. */
 .page-stagger .rounded-3xl.border {
   position: relative;
@@ -286,6 +286,13 @@
   pointer-events: none;
 }
 .page-stagger .rounded-3xl.border:hover::after { animation: shine-sweep .9s ease; }
+@keyframes tab-panel-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.tab-panel-enter[data-state="active"] {
+  animation: tab-panel-in 0.18s cubic-bezier(.2,.7,.2,1) both;
+}
 /* Animated gradient line under the app header. */
 @utility header-glow-line {
   height: 3px;
@@ -295,5 +302,6 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .page-stagger > * > *, .page-stagger .rounded-3xl.border:hover::after, .header-glow-line { animation: none !important; }
+  .tab-panel-enter[data-state="active"] { animation: none !important; }
   .page-stagger .rounded-3xl.border:hover { transform: none; }
 }

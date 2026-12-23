@@ -1,6 +1,7 @@
 // Collapsible app sidebar. Collapse state is persisted by the shadcn
 // SidebarProvider cookie, so it is remembered between visits.
 import { Link, useRouterState } from "@tanstack/react-router";
+import { motion, useReducedMotion } from "framer-motion";
 import {
   LayoutDashboard,
   Mic,
@@ -82,6 +83,7 @@ const ownerItems: { title: string; url: NavTarget; icon: typeof FileText }[] = [
 
 export function AppSidebar({ isOwner }: { isOwner: boolean }) {
   const { state } = useSidebar();
+  const prefersReducedMotion = useReducedMotion();
   const collapsed = state === "collapsed";
   const pathname = useRouterState({ select: (r) => r.location.pathname });
   const isActive = (url: string) => pathname === url || pathname.startsWith(`${url}/`);
@@ -106,7 +108,15 @@ export function AppSidebar({ isOwner }: { isOwner: boolean }) {
               {studyItems.map((item) => (
                 <SidebarMenuItem key={item.url}>
                   <SidebarMenuButton asChild isActive={isActive(item.url)} tooltip={item.title}>
-                    <Link to={item.url} className="flex items-center gap-2">
+                    <Link to={item.url} className="relative flex items-center gap-2">
+                      {isActive(item.url) && (
+                        <motion.span
+                          layoutId={prefersReducedMotion ? undefined : "sidebar-active-indicator"}
+                          transition={{ type: "spring", stiffness: 420, damping: 34, mass: 0.65 }}
+                          className="absolute inset-y-1 left-0 w-1 rounded-full bg-primary"
+                          aria-hidden="true"
+                        />
+                      )}
                       <item.icon className="h-4 w-4" aria-hidden />
                       <span>{item.title}</span>
                     </Link>
@@ -124,7 +134,15 @@ export function AppSidebar({ isOwner }: { isOwner: boolean }) {
               {accountItems.map((item) => (
                 <SidebarMenuItem key={item.url}>
                   <SidebarMenuButton asChild isActive={isActive(item.url)} tooltip={item.title}>
-                    <Link to={item.url} className="flex items-center gap-2">
+                    <Link to={item.url} className="relative flex items-center gap-2">
+                      {isActive(item.url) && (
+                        <motion.span
+                          layoutId={prefersReducedMotion ? undefined : "sidebar-active-indicator"}
+                          transition={{ type: "spring", stiffness: 420, damping: 34, mass: 0.65 }}
+                          className="absolute inset-y-1 left-0 w-1 rounded-full bg-primary"
+                          aria-hidden="true"
+                        />
+                      )}
                       <item.icon className="h-4 w-4" aria-hidden />
                       <span>{item.title}</span>
                     </Link>
@@ -143,7 +161,15 @@ export function AppSidebar({ isOwner }: { isOwner: boolean }) {
                 {ownerItems.map((item) => (
                   <SidebarMenuItem key={item.url}>
                     <SidebarMenuButton asChild isActive={isActive(item.url)} tooltip={item.title}>
-                      <Link to={item.url} className="flex items-center gap-2">
+                      <Link to={item.url} className="relative flex items-center gap-2">
+                        {isActive(item.url) && (
+                          <motion.span
+                            layoutId={prefersReducedMotion ? undefined : "sidebar-active-indicator"}
+                            transition={{ type: "spring", stiffness: 420, damping: 34, mass: 0.65 }}
+                            className="absolute inset-y-1 left-0 w-1 rounded-full bg-primary"
+                            aria-hidden="true"
+                          />
+                        )}
                         <item.icon className="h-4 w-4" aria-hidden />
                         <span>{item.title}</span>
                       </Link>

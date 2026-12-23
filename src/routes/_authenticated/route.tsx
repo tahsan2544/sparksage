@@ -2,7 +2,7 @@
 // session lives in localStorage and cannot be read on the server; without this,
 // a hard refresh on a protected page would loop through /auth.
 import { createFileRoute, Outlet, redirect, useNavigate, useLocation } from "@tanstack/react-router";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { LogOut } from "lucide-react";
@@ -99,12 +99,14 @@ function AuthedLayout() {
 /** Fade-and-rise each page in when you move around the app. */
 function PageTransition() {
   const { pathname } = useLocation();
+  const prefersReducedMotion = useReducedMotion();
+
   return (
     <motion.div
       key={pathname}
-      initial={{ opacity: 0, y: 14, filter: "blur(4px)" }}
-      animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-      transition={{ duration: 0.4, ease: "easeOut" }}
+      initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: prefersReducedMotion ? 0 : 0.22, ease: "easeOut" }}
       className="page-stagger"
     >
       <Outlet />
